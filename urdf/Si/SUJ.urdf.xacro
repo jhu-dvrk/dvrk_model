@@ -1,4 +1,6 @@
 <?xml version="1.0" ?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2024-2026 Johns Hopkins University -->
 <robot name="patient_cart" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <xacro:include filename="$(find dvrk_model)/urdf/common.urdf.xacro"/>

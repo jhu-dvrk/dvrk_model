@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2024 Johns Hopkins University -->
 <launch>
 
   <arg name="arm" />

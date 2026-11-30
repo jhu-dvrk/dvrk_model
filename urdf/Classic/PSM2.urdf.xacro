@@ -1,4 +1,6 @@
 <?xml version="1.0" ?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2024-2026 Johns Hopkins University -->
 <robot name="PSM2" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:arg name="instrument" default="400049"/>
   <xacro:arg name="is_virtual" default="false"/>

@@ -1,4 +1,6 @@
 <?xml version="1.0" ?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2024-2026 Johns Hopkins University -->
 <robot include-once="true" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <!-- Mathematical Constants -->

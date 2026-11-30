@@ -1,4 +1,6 @@
 <?xml version="1.0"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <!-- The controller lens frame uses X left, Y up, Z forward.
        UP=-30 and DOWN=+30 are post-multiplied about its local X axis,

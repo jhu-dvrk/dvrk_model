@@ -1,4 +1,6 @@
 <?xml version="1.0"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
 <robot name="dvrk_endoscope" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:property name="endoscope" value="$(arg endoscope)"/>
   <xacro:property name="endoscope_catalog" value="${xacro.load_yaml('$(find dvrk_model)/urdf/common/endoscopes/endoscopes.yaml')}"/>

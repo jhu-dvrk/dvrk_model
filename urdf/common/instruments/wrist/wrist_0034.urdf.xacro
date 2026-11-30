@@ -1,4 +1,7 @@
 <?xml version="1.0"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
+<!-- Copyright (c) 2026 Zixing Jiang -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <!-- Each physical hinge has two short pivot pins on its local Z axis.
        Their inner ends stop at the 1.5 mm bore radius; the outer ends are

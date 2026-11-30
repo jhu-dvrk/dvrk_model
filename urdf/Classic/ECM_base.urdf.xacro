@@ -1,4 +1,6 @@
 <?xml version="1.0" ?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
 <robot name="ECM" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <!-- Colors and RCM visualizer -->
   <xacro:include filename="$(find dvrk_model)/urdf/common.urdf.xacro"/>

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2024-2026 Johns Hopkins University
+
 import os
 import yaml
 from ament_index_python.packages import get_package_share_directory

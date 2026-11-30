@@ -1,4 +1,6 @@
 <?xml version="1.0"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
 <robot name="PSM_420006_zero_check" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <!--
     Zero-check view for Si 420006 meshes. (for debugging purposes)

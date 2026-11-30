@@ -1,4 +1,6 @@
 <?xml version="1.0"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="roll_4024" params="prefix add_colors:=false">
     <joint name="roll" type="revolute">

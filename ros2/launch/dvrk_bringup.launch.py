@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2024-2026 Johns Hopkins University
+
 # Add flag to check if the first message is recieved and if not do nothing
 from launch import LaunchContext, LaunchDescription, Substitution
 from launch.actions import DeclareLaunchArgument, RegisterEventHandler, IncludeLaunchDescription
