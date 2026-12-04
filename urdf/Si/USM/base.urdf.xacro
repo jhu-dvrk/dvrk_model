@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find dvrk_model)/urdf/common.urdf.xacro"/>
+  <xacro:include filename="$(find dvrk_model)/urdf/common/RCM_visual.urdf.xacro"/>
+  <xacro:include filename="$(find dvrk_model)/urdf/Si/USM/link_geometry.urdf.xacro"/>
+  <!-- Shared first five rows of PSM_Si_physical.json and ECM_Si_physical.json.
+       Coordinates: [yaw, 0, pitch, -pitch, pitch]. Caller supplies pitch_3_link. -->
+  <xacro:macro name="si_usm_base" params="prefix parent_link arm_type xyz rpy">
+    <xacro:property name="is_ecm" value="${arm_type == 'ECM'}"/>
+    <xacro:property name="pitch_min" value="${-1.10 if is_ecm else -1.265}"/>
+    <xacro:property name="pitch_max" value="${1.04 if is_ecm else 1.301}"/>
+    <link name="${prefix}RCM_link"><xacro:rcm_visual/></link>
+    <joint name="${prefix}rcm_fixed" type="fixed">
+      <parent link="${parent_link}"/>
+      <child link="${prefix}RCM_link"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+
+    <xacro:si_usm_base_body prefix="${prefix}"/>
+    <joint name="${prefix}base_fixed" type="fixed">
+      <parent link="${prefix}RCM_link"/>
+      <child link="${prefix}base_link"/>
+      <origin xyz="0 -0.63002 0" rpy="0 0 0"/>
+    </joint>
+
+    <!-- DH yaw: alpha=pi/2, theta=pi/2, A=D=0. -->
+    <xacro:si_usm_yaw_body prefix="${prefix}"/>
+    <joint name="yaw" type="revolute">
+      <parent link="${prefix}base_link"/>
+      <child link="${prefix}yaw_link"/>
+      <origin xyz="0 0 0" rpy="${PI_2} ${-PI_2} 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-2.964" upper="2.964" effort="17.0845" velocity="0"/>
+    </joint>
+
+    <!-- DH passive row: alpha=-pi/2, A=-0.0712, theta=pi/2. -->
+    <link name="${prefix}yaw_offset_link"/>
+    <joint name="${prefix}yaw_offset" type="fixed">
+      <parent link="${prefix}yaw_link"/>
+      <child link="${prefix}yaw_offset_link"/>
+      <origin xyz="-0.0712 0 0" rpy="${-PI_2} ${PI_2} 0"/>
+    </joint>
+
+    <!-- Physical parallelogram: 0.203130 m and 0.346122 m sides. -->
+    <xacro:si_usm_pitch_body prefix="${prefix}"/>
+    <joint name="pitch" type="revolute">
+      <parent link="${prefix}yaw_offset_link"/>
+      <child link="${prefix}pitch_link"/>
+      <origin xyz="0.2913 0 0" rpy="0 0 -2.04193"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${pitch_min}" upper="${pitch_max}" effort="${34.0845 if is_ecm else 17.0845}" velocity="0"/>
+    </joint>
+
+    <xacro:si_usm_pitch_2_body prefix="${prefix}"/>
+    <joint name="pitch_2" type="revolute">
+      <parent link="${prefix}pitch_link"/>
+      <child link="${prefix}pitch_2_link"/>
+      <origin xyz="0.203130 0 0" rpy="0 0 1.83474"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${-pitch_max}" upper="${-pitch_min}" effort="0" velocity="0"/>
+      <mimic joint="pitch" multiplier="-1"/>
+    </joint>
+
+    <!-- The caller supplies the distal body, which differs for PSM and ECM. -->
+    <joint name="pitch_3" type="revolute">
+      <parent link="${prefix}pitch_2_link"/>
+      <child link="${prefix}pitch_3_link"/>
+      <origin xyz="0.346122 0 0" rpy="0 0 0.207187"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${pitch_min}" upper="${pitch_max}" effort="0" velocity="0"/>
+      <mimic joint="pitch" multiplier="1"/>
+    </joint>
+
+  </xacro:macro>
+</robot>

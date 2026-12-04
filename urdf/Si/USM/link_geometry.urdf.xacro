@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="si_usm_base_body" params="prefix">
+    <link name="${prefix}base_link">
+      <!-- Rear of the finished mesh reaches the Si SUJ mounting face. -->
+      <visual>
+        <origin xyz="0 -0.158 0" rpy="0 0 ${PI_2}"/>
+        <geometry><mesh filename="package://dvrk_model/meshes/arms/Si/USM/USM_base.stl"/></geometry>
+        <material name=""><color rgba="0.8 0.8 0.8 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 -0.158 0" rpy="0 0 ${PI_2}"/>
+        <geometry><mesh filename="package://dvrk_model/meshes/arms/Si/USM/USM_base.stl"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="si_usm_yaw_body" params="prefix">
+    <link name="${prefix}yaw_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://dvrk_model/meshes/arms/Si/USM/USM_yaw.stl"/></geometry>
+        <material name=""><color rgba="0.8 0.8 0.8 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://dvrk_model/meshes/arms/Si/USM/USM_yaw.stl"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="si_usm_pitch_body" params="prefix">
+    <link name="${prefix}pitch_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://dvrk_model/meshes/arms/Si/USM/USM_pitch.stl"/></geometry>
+        <material name=""><color rgba="0.8 0.8 0.8 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://dvrk_model/meshes/arms/Si/USM/USM_pitch.stl"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="si_usm_pitch_2_body" params="prefix">
+    <link name="${prefix}pitch_2_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://dvrk_model/meshes/arms/Si/USM/USM_pitch_3.stl"/></geometry>
+        <material name=""><color rgba="0.8 0.8 0.8 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://dvrk_model/meshes/arms/Si/USM/USM_pitch_3.stl"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="si_usm_pitch_3_body" params="prefix">
+    <link name="${prefix}pitch_3_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://dvrk_model/meshes/arms/Si/USM/USM_pitch_4.stl"/></geometry>
+        <material name=""><color rgba="0.8 0.8 0.8 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://dvrk_model/meshes/arms/Si/USM/USM_pitch_4.stl"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+</robot>

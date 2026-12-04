@@ -78,6 +78,12 @@ meshes/
 
 ## Supported PSM Tool Families
 
+The Si PSM and ECM linkages follow their physical DH. The PSM has two
+half-travel insertion stages; the ECM has one full-travel stage. Their arm
+meshes are fitted to those articulation axes. The Si ECM fixed guide and
+moving carriage are adapted from the Classic ECM meshes, which remain
+unchanged. The finished Si meshes are maintained directly. Surface contours are estimates.
+
 Instrument model-to-part mappings live in
 [urdf/common/instruments/instruments.yaml](urdf/common/instruments/instruments.yaml).
 The shared assembly loads each selected stage directly from
