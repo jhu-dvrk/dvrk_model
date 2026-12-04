@@ -242,15 +242,26 @@
         xyz="0.0 1 0.0" />
   </joint>
 
+  <!-- Restore the sixth measured setup joint before the RCM offset.
+       At J5=0 this split preserves the original L4-to-RCM transform.
+       The final offset matches SUJ_tip_to_tool_origin in the controller. -->
+  <link name="SUJ_PSM2_L5"/>
+  <joint name="SUJ_PSM2_J5" type="continuous">
+    <origin xyz="0.0 0.3479 0.10256" rpy="0.0 ${PI} -${PI/2}"/>
+    <parent link="SUJ_PSM2_L4"/>
+    <child link="SUJ_PSM2_L5"/>
+    <axis xyz="0.0 0.0 1.0"/>
+  </joint>
+
   <link name="SUJ_PSM2_RCM"/>
   <joint
       name="SUJ_PSM2_fixed_RCM"
       type="fixed">
     <origin
-        xyz="0.0 0.8343 -0.04984"
-        rpy="0.0 ${PI} 0.0" />
+        xyz="0.4864 0.0 0.1524"
+        rpy="0.0 0.0 -${PI/2}" />
     <parent
-        link="SUJ_PSM2_L4" />
+        link="SUJ_PSM2_L5" />
     <child
         link="SUJ_PSM2_RCM" />
   </joint>
@@ -631,15 +642,24 @@
         xyz="0.0 1 0.0" />
   </joint>
 
+  <!-- Same sixth-joint and controller RCM-offset split as PSM2. -->
+  <link name="SUJ_PSM1_L5"/>
+  <joint name="SUJ_PSM1_J5" type="continuous">
+    <origin xyz="0.0 0.3479 0.10256" rpy="0.0 ${PI} -${PI/2}"/>
+    <parent link="SUJ_PSM1_L4"/>
+    <child link="SUJ_PSM1_L5"/>
+    <axis xyz="0.0 0.0 1.0"/>
+  </joint>
+
   <link name="SUJ_PSM1_RCM"/>
   <joint
       name="SUJ_PSM1_fixed_RCM"
       type="fixed">
     <origin
-        xyz="0.0 0.8343 -0.04984"
-        rpy="0.0 ${PI} 0.0" />
+        xyz="0.4864 0.0 0.1524"
+        rpy="0.0 0.0 -${PI/2}" />
     <parent
-        link="SUJ_PSM1_L4" />
+        link="SUJ_PSM1_L5" />
     <child
         link="SUJ_PSM1_RCM" />
   </joint>
@@ -845,15 +865,24 @@
         xyz="0.0 1 0.0" />
   </joint>
 
+  <!-- Same sixth-joint and controller RCM-offset split as PSM2. -->
+  <link name="SUJ_PSM3_L5"/>
+  <joint name="SUJ_PSM3_J5" type="continuous">
+    <origin xyz="0.0 0.3479 0.10256" rpy="0.0 ${PI} -${PI/2}"/>
+    <parent link="SUJ_PSM3_L4"/>
+    <child link="SUJ_PSM3_L5"/>
+    <axis xyz="0.0 0.0 1.0"/>
+  </joint>
+
   <link name="SUJ_PSM3_RCM"/>
   <joint
       name="SUJ_PSM3_fixed_RCM"
       type="fixed">
     <origin
-        xyz="0.0 0.8343 -0.04984"
-        rpy="0.0 ${PI} 0.0" />
+        xyz="0.4864 0.0 0.1524"
+        rpy="0.0 0.0 -${PI/2}" />
     <parent
-        link="SUJ_PSM3_L4" />
+        link="SUJ_PSM3_L5" />
     <child
         link="SUJ_PSM3_RCM" />
   </joint>
