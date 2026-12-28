@@ -137,6 +137,13 @@ These tests expand a temporary source tree to verify that new roll and tip
 parts are selected from the YAML without assembly changes, explicit
 placeholders work, and missing part files fail expansion.
 
+`test_si_arm_kinematics.py` checks the Si PSM1 and ECM chains against the
+controller's `PSM_Si.json`, `ECM_Si.json`, `PSM_Si_physical.json` and
+`ECM_Si_physical.json`. Tests that read controller files need
+sawIntuitiveResearchKit in the same workspace
+(`src/cisst-saw/sawIntuitiveResearchKit` beside `src/dvrk/dvrk_model`) and are
+skipped without it.
+
 ## Instrument DH and Asset Validation
 
 The DH checker compares every instrument in `instruments.yaml` with the
